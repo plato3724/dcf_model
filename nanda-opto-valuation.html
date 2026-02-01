@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>南大光电（300346）巴菲特式估值互动版</title>
+  <style>
+    :root {
+      --ink: #1f2a3a;
+      --ink-soft: #3a4a62;
+      --accent: #c05c2b;
+      --accent-2: #2f6f88;
+      --paper: #fbf7f1;
+      --mist: #e9f2f6;
+      --card: rgba(255, 255, 255, 0.84);
+      --shadow: 0 16px 40px rgba(15, 25, 40, 0.12);
+      --ok: #2f6f88;
+      --warn: #c05c2b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Source Han Serif SC", "Noto Serif SC", "STSong", serif;
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(192, 92, 43, 0.12), transparent 60%),
+        radial-gradient(900px 500px at 90% -20%, rgba(47, 111, 136, 0.15), transparent 60%),
+        linear-gradient(180deg, var(--paper), var(--mist));
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    header {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle at 40% 40%, rgba(192, 92, 43, 0.35), transparent 65%);
+      opacity: 0.5;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: 0.5px;
+    }
+
+    .sub {
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(47, 111, 136, 0.12);
+      color: var(--accent-2);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--ink-soft);
+    }
+
+    .value {
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    section {
+      margin-top: 28px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .keyline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(192, 92, 43, 0.12);
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    .flex {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .flex > div {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .bars {
+      display: grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 80px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(47, 111, 136, 0.75), rgba(192, 92, 43, 0.7));
+    }
+
+    .bar.price {
+      background: linear-gradient(90deg, rgba(31, 42, 58, 0.8), rgba(31, 42, 58, 0.6));
+    }
+
+    ul {
+      margin: 8px 0 0 18px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .conclusion {
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .result {
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .result.expensive { background: rgba(192, 92, 43, 0.15); color: var(--warn); }
+    .result.cheap { background: rgba(47, 111, 136, 0.15); color: var(--ok); }
+    .result.neutral { background: rgba(31, 42, 58, 0.12); color: var(--ink-soft); }
+
+    .footnote {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 12px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0 6px;
+    }
+
+    .btn {
+      border: 1px solid rgba(31, 42, 58, 0.18);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ai-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      align-items: start;
+    }
+
+    .ai-box {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px dashed rgba(31, 42, 58, 0.2);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 120px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(15, 25, 40, 0.12);
+    }
+
+    .inline {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    input[type="file"] {
+      font-size: 12px;
+    }
+
+    .input-layout {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .inputs-panel {
+      max-width: 320px;
+    }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
+    }
+
+    .ai-form {
+      grid-template-columns: 1fr;
+    }
+
+    .inputs label {
+      display: grid;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      border: 1px solid rgba(31, 42, 58, 0.15);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 13px;
+      color: var(--ink);
+      background: #fff;
+      width: 100%;
+    }
+
+    .table-wrap {
+      overflow-x: hidden;
+    }
+
+    table {
+      width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      border-bottom: 1px solid rgba(31, 42, 58, 0.12);
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    th {
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    td.highlight {
+      background: rgba(47, 111, 136, 0.12);
+      font-weight: 600;
+    }
+
+    table input[type="number"] {
+      width: 70px;
+      max-width: 100%;
+      padding: 5px 6px;
+      font-size: 12px;
+    }
+
+    .cashflow-table table {
+      font-size: 11px;
+    }
+
+    .cashflow-table th,
+    .cashflow-table td {
+      padding: 5px 4px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      header::after { display: none; }
+      .card, section, header { box-shadow: none; }
+      .no-print { display: none !important; }
+      a { color: #000; text-decoration: none; }
+    }
+
+    .sources a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
+    .sources a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 980px) {
+      .input-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      h1 { font-size: 24px; }
+      .bar-row { grid-template-columns: 70px 1fr 60px; }
+      header { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1><span id="companyNameText">南大光电</span>（<span id="companyCodeText">300346</span>）巴菲特式估值 · 互动版</h1>
+      <p class="sub">
+        以 Owner Earnings（所有者收益）折现为核心，加入维持性资本开支与净现金调整。
+        股价支持自动刷新，财务数据可由你替换为目标公司的最新年报或你认可的假设值。
+      </p>
+      <span class="tag">非投资建议 · 可编辑参数</span>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3>当前股价</h3>
+        <p class="value" id="priceDisplay">--</p>
+        <p class="note" id="priceMeta">默认 2026-01-06 收盘价</p>
+      </div>
+      <div class="card">
+        <h3>总市值（推算）</h3>
+        <p class="value" id="marketCap">--</p>
+        <p class="note">股价 × 总股本</p>
+      </div>
+      <div class="card">
+        <h3>所有者收益区间</h3>
+        <p class="value" id="oeRange">--</p>
+        <p class="note">净利润 ~ 经营现金流-维持性资本开支</p>
+      </div>
+      <div class="card">
+        <h3>净现金调整</h3>
+        <p class="value" id="netCash">--</p>
+        <p class="note">现金 - 有息负债</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="keyline">
+        <h2>估值结论（清晰版）</h2>
+        <span class="pill">Owner Earnings DCF</span>
+      </div>
+      <p class="conclusion" id="conclusionText">--</p>
+      <p class="footnote" id="conclusionNote">--</p>
+
+      <div class="bars">
+        <div class="bar-row">
+          <span>保守</span>
+          <div class="bar" id="barBear"></div>
+          <span id="bearValue">--</span>
+        </div>
+        <div class="bar-row">
+          <span>中性</span>
+          <div class="bar" id="barBase"></div>
+          <span id="baseValue">--</span>
+        </div>
+        <div class="bar-row">
+          <span>乐观</span>
+          <div class="bar" id="barBull"></div>
+          <span id="bullValue">--</span>
+        </div>
+        <div class="bar-row">
+          <span>现价</span>
+          <div class="bar price" id="barPrice"></div>
+          <span id="priceValue">--</span>
+        </div>
+      </div>
+      <p class="footnote">条形图按“区间最大值 + 20%”自适应缩放。</p>
+    </section>
+
+    <section class="no-print">
+      <h2>AI 估值判断</h2>
+      <div class="ai-grid">
+        <div class="inputs ai-form">
+          <label>OpenRouter API Key
+            <input type="password" id="openrouterKey" placeholder="sk-or-..." />
+          </label>
+          <label>模型（可选）
+            <input type="text" id="aiModel" list="aiModelList" value="openai/gpt-4o-mini" placeholder="输入模型名以搜索" />
+            <datalist id="aiModelList">
+              <option value="openai/gpt-4o-mini"></option>
+              <option value="openai/gpt-4o"></option>
+              <option value="anthropic/claude-3.5-sonnet"></option>
+              <option value="google/gemini-1.5-pro"></option>
+            </datalist>
+          </label>
+          <label>自定义模型
+            <input type="text" id="aiModelCustom" placeholder="openrouter 模型名（可留空）" />
+          </label>
+          <label>温度
+            <input type="number" id="aiTemp" step="0.1" value="0.2" />
+          </label>
+          <div class="actions">
+            <button class="btn" id="aiRunBtn">AI 判断</button>
+            <button class="btn" id="aiLoadModelsBtn">刷新模型列表</button>
+            <span class="inline">
+              <input type="checkbox" id="aiOverride" checked />
+              <label for="aiOverride">AI 结论覆盖</label>
+            </span>
+          </div>
+          <p class="footnote">Key 仅在本地浏览器使用，不会写入文件。</p>
+        </div>
+        <div>
+          <div class="ai-box" id="aiOutput">等待 AI 判断结果…</div>
+          <p class="footnote" id="aiStatus">未调用</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>输入参数（可编辑）</h2>
+      <div class="actions no-print">
+        <button class="btn" id="refreshPriceBtn">刷新最新价</button>
+        <span class="inline">
+          <input type="checkbox" id="autoRefresh" checked />
+          <label for="autoRefresh">自动更新最新价</label>
+        </span>
+        <span class="note" id="priceFetchStatus">等待获取最新价</span>
+        <button class="btn" id="fetchFinanceBtn">加载财务数据</button>
+        <span class="inline">
+          <input type="checkbox" id="autoFillFinance" />
+          <label for="autoFillFinance">自动填充财务</label>
+        </span>
+        <span class="inline">
+          <label for="financeFile">导入 JSON</label>
+          <input type="file" id="financeFile" accept="application/json" />
+        </span>
+        <span class="note" id="financeStatus">未加载财务数据</span>
+        <button class="btn" id="printBtn">导出 / 打印 PDF</button>
+      </div>
+      <p class="footnote">自动刷新仅支持沪深 A 股 6 位代码（如 600xxx / 000xxx / 300xxx），仅改名称不会自动替换财务数据。自动填充需要本地 JSON 或本地数据服务（scripts/serve.py）。</p>
+      <div class="input-layout">
+        <div class="inputs-panel">
+          <div class="inputs">
+            <label>公司名称
+              <input type="text" id="companyName" value="南大光电" />
+            </label>
+            <label>股票代码（6 位）
+              <input type="text" id="companyCode" value="300346" />
+            </label>
+            <label>交易所
+              <select id="companyEx">
+                <option value="sz">深交所（SZ）</option>
+                <option value="sh">上交所（SH）</option>
+              </select>
+            </label>
+            <label>股价（元）
+              <input type="number" id="price" step="0.01" value="45.99" />
+            </label>
+            <label>总股本（股）
+              <input type="number" id="shares" step="1" value="691156903" />
+            </label>
+            <label>归母净利润（亿元）
+              <input type="number" id="netProfit" step="0.01" value="2.71" />
+            </label>
+            <label>经营现金流（亿元）
+              <input type="number" id="ocf" step="0.01" value="6.27" />
+            </label>
+            <label>维持性资本开支（亿元）
+              <input type="number" id="capex" step="0.01" value="2.02" />
+            </label>
+            <label>现金及等价物（亿元）
+              <input type="number" id="cash" step="0.01" value="13.99" />
+            </label>
+            <label>短期借款（亿元）
+              <input type="number" id="std" step="0.01" value="1.12" />
+            </label>
+            <label>长期借款（亿元）
+              <input type="number" id="ltd" step="0.01" value="2.65" />
+            </label>
+            <label>应付债券（亿元）
+              <input type="number" id="bonds" step="0.01" value="9.02" />
+            </label>
+            <label>预测期（年）
+              <input type="number" id="years" step="1" value="5" />
+            </label>
+            <label>终值增长率（%）
+              <input type="number" id="terminalGrowth" step="0.1" value="2.0" />
+            </label>
+          </div>
+        </div>
+
+        <div class="assumptions">
+          <h3>三档假设（%）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>情景</th>
+                  <th>未来 5 年增长</th>
+                  <th>折现率</th>
+                  <th>终值增长</th>
+                  <th>内在价值(元/股)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>保守</td>
+                  <td><input type="number" id="gBear" step="0.1" value="2.0" data-default="2.0" autocomplete="off" /></td>
+                  <td><input type="number" id="rBear" step="0.1" value="11.0" data-default="11.0" autocomplete="off" /></td>
+                  <td><input type="number" id="tgBear" step="0.1" value="1.0" data-default="1.0" autocomplete="off" /></td>
+                  <td><span id="bearValueInline">--</span></td>
+                </tr>
+                <tr>
+                  <td>中性</td>
+                  <td><input type="number" id="gBase" step="0.1" value="5.0" data-default="5.0" autocomplete="off" /></td>
+                  <td><input type="number" id="rBase" step="0.1" value="10.0" data-default="10.0" autocomplete="off" /></td>
+                  <td><input type="number" id="tgBase" step="0.1" value="2.0" data-default="2.0" autocomplete="off" /></td>
+                  <td><span id="baseValueInline">--</span></td>
+                </tr>
+                <tr>
+                  <td>乐观</td>
+                  <td><input type="number" id="gBull" step="0.1" value="8.0" data-default="8.0" autocomplete="off" /></td>
+                  <td><input type="number" id="rBull" step="0.1" value="9.0" data-default="9.0" autocomplete="off" /></td>
+                  <td><input type="number" id="tgBull" step="0.1" value="3.0" data-default="3.0" autocomplete="off" /></td>
+                  <td><span id="bullValueInline">--</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">情景估值使用：保守=净利润，中性=均值，乐观=经营现金流-维持性资本开支。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cashflow-table">
+      <h2>预测期逐年现金流明细</h2>
+      <p class="sub">单位：亿元（仅含预测期，不含终值）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead id="cashflowHead"></thead>
+          <tbody id="cashflowBody"></tbody>
+        </table>
+      </div>
+      <p class="footnote">现金流=所有者收益（OE），现值按各情景折现率计算。</p>
+    </section>
+
+    <section>
+      <h2>估值结果与倍数</h2>
+      <div class="flex">
+        <div>
+          <h3>三档内在价值（元/股）</h3>
+          <ul>
+            <li>保守：<span id="bearValueText">--</span></li>
+            <li>中性：<span id="baseValueText">--</span></li>
+            <li>乐观：<span id="bullValueText">--</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>估值对比指标</h3>
+          <ul>
+            <li>市盈率（PE）：<span id="pe">--</span></li>
+            <li>盈利收益率：<span id="profitYield">--</span></li>
+            <li>经营现金流收益率：<span id="ocfYield">--</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>现价隐含业绩</h3>
+          <ul>
+            <li>所需所有者收益：<span id="requiredOE">--</span> 亿元/年</li>
+            <li>相对当前中性 OE：<span id="requiredMultiple">--</span> 倍</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footnote">
+        隐含业绩按“现价 = DCF(Owner Earnings) + 净现金”反推得出；
+        若折现率或增长假设提高，则所需业绩会更高。
+      </p>
+    </section>
+
+    <section>
+      <h2>现价隐含业绩 · 敏感性矩阵</h2>
+      <p class="sub">单位：亿元/年（固定终值增长率 = <span id="tgLabel">--</span>）</p>
+      <div class="table-wrap">
+        <table>
+          <thead id="matrixHead"></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+      <p class="footnote">矩阵展示在不同折现率/增长率下，股价对应的“所需所有者收益”。</p>
+    </section>
+
+    <section>
+      <h2>术语解释（更容易懂）</h2>
+      <div class="flex">
+        <div>
+          <h3>Owner Earnings</h3>
+          <ul>
+            <li>可分给股东的真实现金。</li>
+            <li>本页近似=经营现金流 - 维持性资本开支。</li>
+            <li>保守情景用净利润，中性用均值。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>折现率与增长</h3>
+          <ul>
+            <li>折现率是你要求的回报率，越高估值越低。</li>
+            <li>增长率是未来 5 年 OE 的年增长假设。</li>
+            <li>终值增长是长期稳定期增速。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>净现金调整</h3>
+          <ul>
+            <li>现金 - 有息负债（短借/长借/债券）。</li>
+            <li>净现金为正会抬高估值，反之降低。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>数据来源（默认值）</h2>
+      <ul>
+        <li><a href="https://www.sohu.com/a/984690359_115377">证券之星 / 搜狐：2026-01-06 收盘价</a></li>
+        <li><a href="https://stock.quote.stockstar.com/stockinfo_corp/300346.shtml">证券之星：总股本 691,156,903 股</a></li>
+        <li><a href="https://finance.sina.com.cn/roll/2025-03-30/doc-inepzunf0911841.shtml">新浪财经：2024 年报净利润与经营现金流</a></li>
+        <li><a href="https://caibaopai.com/cash_flow_sheet/300346">财报派：2024 年报维持性资本开支（购建固定资产等）</a></li>
+        <li><a href="https://caibaopai.com/balances/300346">财报派：2024 年报货币资金与有息负债</a></li>
+      </ul>
+      <p class="footnote">以上为示例来源，切换公司后请同步替换为对应公司的公告/年报数据。本页面仅用于估值方法演示，不构成投资建议。</p>
+    </section>
+  </div>
+
+  <script>
+    const num = (v) => {
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? n : 0;
+    };
+
+    const fmt = (v, digits = 2) => Number.isFinite(v) ? v.toFixed(digits) : "--";
+    const fmtPct = (v) => Number.isFinite(v) ? (v * 100).toFixed(2) + "%" : "--";
+
+    let priceTimer = null;
+    let lastPriceSource = "手动输入";
+    let lastPriceTime = "";
+    let lastMarketCap = NaN;
+    let aiLastResult = null;
+    let aiLastSignature = "";
+    let aiStale = false;
+    let aiModelList = [];
+    let lastCompanyCode = "";
+    let lastCompanyName = "";
+    let nameTimer = null;
+
+    function normalizeCode(code) {
+      const digits = (code || "").replace(/\D/g, "");
+      if (digits.length === 0) return "";
+      return digits.padStart(6, "0").slice(-6);
+    }
+
+    function detectExchangeFromCode(code) {
+      if (!code || code.length !== 6) return "";
+      if (code.startsWith("6") || code.startsWith("9")) return "sh";
+      if (code.startsWith("0") || code.startsWith("2") || code.startsWith("3")) return "sz";
+      return "";
+    }
+
+    function getCompanyInfo() {
+      const name = (document.getElementById("companyName").value || "").trim() || "未命名公司";
+      const code = normalizeCode(document.getElementById("companyCode").value);
+      const ex = document.getElementById("companyEx").value || "sz";
+      return { name, code, ex };
+    }
+
+    function updateCompanyDisplay() {
+      const info = getCompanyInfo();
+      document.getElementById("companyNameText").textContent = info.name;
+      document.getElementById("companyCodeText").textContent = info.code || "000000";
+      document.title = info.name + "（" + (info.code || "000000") + "）巴菲特式估值互动版";
+    }
+
+    function scheduleNameLookup() {
+      if (nameTimer) {
+        clearTimeout(nameTimer);
+      }
+      nameTimer = setTimeout(() => {
+        const name = (document.getElementById("companyName").value || "").trim();
+        if (!name) return;
+        const auto = document.getElementById("autoFillFinance").checked;
+        const code = normalizeCode(document.getElementById("companyCode").value);
+        if (auto || !code) {
+          fetchFinanceData();
+        }
+      }, 600);
+    }
+
+    function formatTs(ts) {
+      if (!/^\d{14}$/.test(ts)) return "";
+      return ts.slice(0, 4) + "-" + ts.slice(4, 6) + "-" + ts.slice(6, 8) + " " +
+        ts.slice(8, 10) + ":" + ts.slice(10, 12) + ":" + ts.slice(12, 14);
+    }
+
+    function parseTencentQuote(raw) {
+      if (!raw) return null;
+      const parts = raw.split("~");
+      if (parts.length < 4) return null;
+      const price = parseFloat(parts[3]);
+      const ts = parts[30] || "";
+      const marketCap = parseFloat(parts[45]);
+      const name = parts[1] || "";
+      return Number.isFinite(price) ? {
+        price,
+        time: formatTs(ts),
+        source: "腾讯行情",
+        marketCap: Number.isFinite(marketCap) ? marketCap : NaN,
+        name
+      } : null;
+    }
+
+    function parseSinaQuote(raw) {
+      if (!raw) return null;
+      const parts = raw.split(",");
+      if (parts.length < 32) return null;
+      const price = parseFloat(parts[3]);
+      const date = parts[30] || "";
+      const time = parts[31] || "";
+      const dt = date && time ? date + " " + time : "";
+      return Number.isFinite(price) ? { price, time: dt, source: "新浪行情" } : null;
+    }
+
+    function loadTencentQuote(code, ex) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        const done = () => script.remove();
+        script.src = "https://qt.gtimg.cn/q=" + ex + code + "&_=" + Date.now();
+        script.charset = "gbk";
+        script.onload = () => {
+          const data = parseTencentQuote(window["v_" + ex + code]);
+          done();
+          data ? resolve(data) : reject(new Error("tencent-parse-failed"));
+        };
+        script.onerror = () => {
+          done();
+          reject(new Error("tencent-load-failed"));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    function loadSinaQuote(code, ex) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        const done = () => script.remove();
+        script.src = "https://hq.sinajs.cn/list=" + ex + code + "&_=" + Date.now();
+        script.charset = "gbk";
+        script.onload = () => {
+          const data = parseSinaQuote(window["hq_str_" + ex + code]);
+          done();
+          data ? resolve(data) : reject(new Error("sina-parse-failed"));
+        };
+        script.onerror = () => {
+          done();
+          reject(new Error("sina-load-failed"));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function refreshLatestPrice() {
+      const status = document.getElementById("priceFetchStatus");
+      const info = getCompanyInfo();
+      updateCompanyDisplay();
+      if (!info.code || info.code.length !== 6) {
+        status.textContent = "股票代码不完整，无法获取行情";
+        return;
+      }
+      status.textContent = "正在获取最新价…";
+      try {
+        let data = null;
+        try {
+          data = await loadTencentQuote(info.code, info.ex);
+        } catch (err) {
+          data = await loadSinaQuote(info.code, info.ex);
+        }
+        const priceInput = document.getElementById("price");
+        const sharesInput = document.getElementById("shares");
+        priceInput.value = Number.isFinite(data.price) ? data.price.toFixed(2) : priceInput.value;
+        lastPriceSource = data.source;
+        lastPriceTime = data.time || "最近交易时点";
+        if (Number.isFinite(data.marketCap)) {
+          lastMarketCap = data.marketCap;
+        }
+        if (data.name) {
+          document.getElementById("companyName").value = data.name;
+          lastCompanyName = data.name;
+          updateCompanyDisplay();
+        }
+        const currentShares = num(sharesInput.value);
+        if (Number.isFinite(lastMarketCap) && lastMarketCap > 0 && data.price > 0) {
+          if (!Number.isFinite(currentShares) || currentShares <= 0 || sharesInput.dataset.source === "quote") {
+            sharesInput.value = Math.round(lastMarketCap * 1e8 / data.price);
+            sharesInput.dataset.source = "quote";
+          }
+        }
+        status.textContent = "已更新：" + lastPriceSource + (data.time ? (" · " + data.time) : "");
+        update();
+      } catch (err) {
+        status.textContent = "自动获取失败，请手动输入";
+      }
+    }
+
+    function updatePriceMeta() {
+      const meta = document.getElementById("priceMeta");
+      const info = getCompanyInfo();
+      const timeText = lastPriceTime ? ("，时间：" + lastPriceTime) : "";
+      meta.textContent = "公司：" + info.name + "（" + (info.code || "000000") + "），来源：" + lastPriceSource + timeText;
+    }
+
+    function scheduleAutoRefresh() {
+      const auto = document.getElementById("autoRefresh").checked;
+      if (priceTimer) {
+        clearInterval(priceTimer);
+        priceTimer = null;
+      }
+      if (auto) {
+        priceTimer = setInterval(refreshLatestPrice, 5 * 60 * 1000);
+      }
+    }
+
+    function parseNumberLike(v) {
+      if (typeof v === "number") return v;
+      if (typeof v !== "string") return NaN;
+      const s = v.replace(/,/g, "").trim();
+      if (!s) return NaN;
+      if (s.includes("亿元") || s.endsWith("亿")) return parseFloat(s);
+      if (s.includes("万元") || s.endsWith("万")) return parseFloat(s) / 1e4;
+      if (s.includes("元")) return parseFloat(s) / 1e8;
+      return parseFloat(s);
+    }
+
+    function parseShares(v) {
+      if (typeof v === "number") return v;
+      if (typeof v !== "string") return NaN;
+      const s = v.replace(/,/g, "").trim();
+      if (!s) return NaN;
+      if (s.includes("亿")) return parseFloat(s) * 1e8;
+      if (s.includes("万")) return parseFloat(s) * 1e4;
+      return parseFloat(s);
+    }
+
+    function setNumberInput(id, value, digits = 2) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (Number.isFinite(value)) {
+        el.value = value.toFixed(digits);
+      } else {
+        el.value = "";
+      }
+    }
+
+    function applyFinancialData(payload) {
+      if (!payload || typeof payload !== "object") return;
+      const info = payload.fields || payload.data || payload;
+      const status = document.getElementById("financeStatus");
+      const sharesInput = document.getElementById("shares");
+      if (payload.companyName) {
+        document.getElementById("companyName").value = payload.companyName;
+        lastCompanyName = payload.companyName;
+      }
+      if (payload.code) {
+        const codeInput = document.getElementById("companyCode");
+        if (payload.code !== lastCompanyCode) {
+          const sharesInput = document.getElementById("shares");
+          sharesInput.value = "";
+          sharesInput.dataset.source = "";
+          lastMarketCap = NaN;
+          lastPriceSource = "手动输入";
+          lastPriceTime = "";
+        }
+        codeInput.value = payload.code;
+        lastCompanyCode = payload.code;
+      }
+      if (payload.exchange) {
+        document.getElementById("companyEx").value = payload.exchange;
+      }
+      if (info.shares !== undefined) {
+        const v = parseShares(info.shares);
+        if (Number.isFinite(v)) {
+          sharesInput.value = Math.round(v);
+          sharesInput.dataset.source = "finance";
+        } else {
+          sharesInput.value = "";
+          sharesInput.dataset.source = "";
+          const price = num(document.getElementById("price").value);
+          if (Number.isFinite(lastMarketCap) && lastMarketCap > 0 && price > 0) {
+            sharesInput.value = Math.round(lastMarketCap * 1e8 / price);
+            sharesInput.dataset.source = "quote";
+          }
+        }
+      }
+      if (info.netProfit !== undefined) {
+        const v = parseNumberLike(info.netProfit);
+        setNumberInput("netProfit", v, 2);
+      }
+      if (info.ocf !== undefined) {
+        const v = parseNumberLike(info.ocf);
+        setNumberInput("ocf", v, 2);
+      }
+      if (info.capex !== undefined) {
+        const v = parseNumberLike(info.capex);
+        setNumberInput("capex", v, 2);
+      }
+      if (info.cash !== undefined) {
+        const v = parseNumberLike(info.cash);
+        setNumberInput("cash", v, 2);
+      }
+      if (info.std !== undefined) {
+        const v = parseNumberLike(info.std);
+        setNumberInput("std", v, 2);
+      }
+      if (info.ltd !== undefined) {
+        const v = parseNumberLike(info.ltd);
+        setNumberInput("ltd", v, 2);
+      }
+      if (info.bonds !== undefined) {
+        const v = parseNumberLike(info.bonds);
+        setNumberInput("bonds", v, 2);
+      }
+
+      const asOf = payload.asOf ? ("，报告期：" + payload.asOf) : "";
+      const source = payload.source ? ("，来源：" + payload.source) : "";
+      status.textContent = "已加载财务数据" + asOf + source;
+      lastPriceSource = "手动输入";
+      lastPriceTime = "";
+      aiLastResult = null;
+      aiLastSignature = "";
+      aiStale = false;
+      document.getElementById("aiOutput").textContent = "财务数据已更新，请重新运行 AI 判断。";
+      setAiStatus("等待 AI 判断");
+      update();
+      if (payload.code && payload.code.length === 6) {
+        refreshLatestPrice();
+      }
+    }
+
+    async function fetchFinanceData() {
+      const status = document.getElementById("financeStatus");
+      const info = getCompanyInfo();
+      updateCompanyDisplay();
+      status.textContent = "正在加载财务数据…";
+
+      const apiQuery = "?code=" + encodeURIComponent(info.code || "") +
+        "&name=" + encodeURIComponent(info.name || "") +
+        "&ex=" + encodeURIComponent(info.ex || "");
+      const apiUrl = "/api/finance" + apiQuery;
+      const apiUrlLocalhost = "http://localhost:8000/api/finance" + apiQuery;
+      try {
+        const targetUrl = (location.protocol === "file:" || location.origin === "null") ? apiUrlLocalhost : apiUrl;
+        const apiRes = await fetch(targetUrl, { cache: "no-cache" });
+        if (apiRes.ok) {
+          const raw = await apiRes.text();
+          const safe = raw.replace(/\bNaN\b/g, "null").replace(/\bInfinity\b/g, "null").replace(/\b-Infinity\b/g, "null");
+          const payload = JSON.parse(safe);
+          applyFinancialData(payload);
+          return;
+        } else {
+          const raw = await apiRes.text();
+          try {
+            const errObj = JSON.parse(raw);
+            if (errObj && errObj.message) {
+              status.textContent = "本地服务返回错误：" + errObj.message + "（将尝试本地 JSON）";
+            }
+          } catch (err) {
+            if (raw) {
+              status.textContent = "本地服务返回错误：" + raw + "（将尝试本地 JSON）";
+            }
+          }
+        }
+      } catch (err) {
+        try {
+          const apiRes = await fetch(apiUrlLocalhost, { cache: "no-cache" });
+          if (apiRes.ok) {
+            const raw = await apiRes.text();
+            const safe = raw.replace(/\bNaN\b/g, "null").replace(/\bInfinity\b/g, "null").replace(/\b-Infinity\b/g, "null");
+            const payload = JSON.parse(safe);
+            applyFinancialData(payload);
+            return;
+          }
+        } catch (err2) {
+          // fall back to local JSON files
+        }
+      }
+
+      if (!info.code || info.code.length !== 6) {
+        if (info.name) {
+          status.textContent = "未能根据公司名称匹配代码，请确认名称或本地数据服务是否可用。";
+        } else {
+          status.textContent = "代码不足 6 位，尝试使用公司名匹配失败。请检查代码或启动本地服务。";
+        }
+        return;
+      }
+
+      const candidates = [
+        "data/" + info.code + ".json",
+        "data/" + info.ex + info.code + ".json",
+        info.code + ".json",
+        info.ex + info.code + ".json"
+      ];
+      for (let i = 0; i < candidates.length; i += 1) {
+        const url = candidates[i];
+        try {
+          const res = await fetch(url, { cache: "no-cache" });
+          if (!res.ok) throw new Error("not-ok");
+          const raw = await res.text();
+          const safe = raw.replace(/\bNaN\b/g, "null").replace(/\bInfinity\b/g, "null").replace(/\b-Infinity\b/g, "null");
+          const payload = JSON.parse(safe);
+          applyFinancialData(payload);
+          return;
+        } catch (err) {
+          // try next
+        }
+      }
+      status.textContent = "未找到财务 JSON（如 data/" + info.code + ".json），也无法访问本地服务。";
+    }
+
+    function pvFactor(g, r, tg, years) {
+      if (r <= tg) return NaN;
+      let pv = 0;
+      for (let t = 1; t <= years; t += 1) {
+        pv += Math.pow(1 + g, t) / Math.pow(1 + r, t);
+      }
+      const cfN = Math.pow(1 + g, years);
+      const tv = cfN * (1 + tg) / (r - tg);
+      pv += tv / Math.pow(1 + r, years);
+      return pv;
+    }
+
+    function dcfValue(oe, g, r, tg, years) {
+      const factor = pvFactor(g, r, tg, years);
+      return oe * factor;
+    }
+
+    function buildCashflowTable(oeLow, oeBase, oeHigh, gBear, rBear, gBase, rBase, gBull, rBull, years) {
+      const head = document.getElementById("cashflowHead");
+      const body = document.getElementById("cashflowBody");
+      head.innerHTML =
+        "<tr><th>年份</th><th>保守 OE</th><th>保守现值</th><th>中性 OE</th><th>中性现值</th><th>乐观 OE</th><th>乐观现值</th></tr>";
+      let rows = "";
+      for (let t = 1; t <= years; t += 1) {
+        const bearCf = oeLow * Math.pow(1 + gBear, t);
+        const baseCf = oeBase * Math.pow(1 + gBase, t);
+        const bullCf = oeHigh * Math.pow(1 + gBull, t);
+        const bearPv = bearCf / Math.pow(1 + rBear, t);
+        const basePv = baseCf / Math.pow(1 + rBase, t);
+        const bullPv = bullCf / Math.pow(1 + rBull, t);
+        rows += "<tr><td>第 " + t + " 年</td><td>" + fmt(bearCf, 2) + "</td><td>" + fmt(bearPv, 2) +
+          "</td><td>" + fmt(baseCf, 2) + "</td><td>" + fmt(basePv, 2) + "</td><td>" + fmt(bullCf, 2) +
+          "</td><td>" + fmt(bullPv, 2) + "</td></tr>";
+      }
+      body.innerHTML = rows;
+    }
+
+    function resetScenarioDefaults() {
+      const ids = ["gBear", "rBear", "tgBear", "gBase", "rBase", "tgBase", "gBull", "rBull", "tgBull"];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const def = el.dataset.default;
+        if (def !== undefined) {
+          el.value = def;
+        }
+      });
+    }
+
+    function buildAiSignature() {
+      const data = {
+        name: (document.getElementById("companyName").value || "").trim(),
+        code: normalizeCode(document.getElementById("companyCode").value),
+        ex: document.getElementById("companyEx").value,
+        price: num(document.getElementById("price").value),
+        shares: num(document.getElementById("shares").value),
+        netProfit: num(document.getElementById("netProfit").value),
+        ocf: num(document.getElementById("ocf").value),
+        capex: num(document.getElementById("capex").value),
+        cash: num(document.getElementById("cash").value),
+        std: num(document.getElementById("std").value),
+        ltd: num(document.getElementById("ltd").value),
+        bonds: num(document.getElementById("bonds").value),
+        years: Math.max(1, Math.round(num(document.getElementById("years").value))),
+        terminalGrowth: num(document.getElementById("terminalGrowth").value),
+        gBear: num(document.getElementById("gBear").value),
+        rBear: num(document.getElementById("rBear").value),
+        tgBear: num(document.getElementById("tgBear").value),
+        gBase: num(document.getElementById("gBase").value),
+        rBase: num(document.getElementById("rBase").value),
+        tgBase: num(document.getElementById("tgBase").value),
+        gBull: num(document.getElementById("gBull").value),
+        rBull: num(document.getElementById("rBull").value),
+        tgBull: num(document.getElementById("tgBull").value)
+      };
+      return JSON.stringify(data);
+    }
+
+    function getAiModelName() {
+      const custom = (document.getElementById("aiModelCustom").value || "").trim();
+      if (custom) return custom;
+      return document.getElementById("aiModel").value;
+    }
+
+    function setModelOptions(list) {
+      const datalist = document.getElementById("aiModelList");
+      const options = list.map((id) => "<option value=\"" + id + "\"></option>").join("");
+      datalist.innerHTML = options;
+    }
+
+    function setAiStatus(text) {
+      document.getElementById("aiStatus").textContent = text;
+    }
+
+    function extractJsonFromText(text) {
+      if (!text) return "";
+      let cleaned = text.trim();
+      if (cleaned.startsWith("```")) {
+        cleaned = cleaned.replace(/^```[a-zA-Z]*\n?/, "");
+        cleaned = cleaned.replace(/```$/, "");
+      }
+      const start = cleaned.indexOf("{");
+      const end = cleaned.lastIndexOf("}");
+      if (start >= 0 && end > start) {
+        cleaned = cleaned.slice(start, end + 1);
+      }
+      return cleaned.trim();
+    }
+
+    function normalizeVerdict(verdict) {
+      const v = (verdict || "").toString();
+      if (v.includes("便宜")) return "偏便宜";
+      if (v.includes("贵")) return "偏贵";
+      return "不适用";
+    }
+
+    function renderAiOutput(result, metrics, rawText) {
+      const box = document.getElementById("aiOutput");
+      if (!result) {
+        box.textContent = rawText ? rawText : "AI 未返回可解析结果。";
+        return;
+      }
+      const lines = [];
+      const verdict = normalizeVerdict(result.verdict);
+      lines.push("结论：" + verdict);
+      if (result.summary) lines.push("摘要：" + result.summary);
+      if (Array.isArray(result.reasons) && result.reasons.length) {
+        lines.push("理由：");
+        result.reasons.slice(0, 4).forEach((item, idx) => {
+          lines.push((idx + 1) + ". " + item);
+        });
+      }
+      if (Array.isArray(result.risks) && result.risks.length) {
+        lines.push("风险：" + result.risks.slice(0, 3).join("；"));
+      }
+      if (Number.isFinite(result.confidence)) {
+        lines.push("信心：" + fmt(result.confidence * 100, 1) + "%");
+      }
+      if (metrics) {
+        const ratioText = Number.isFinite(metrics.ratio) ? fmt(metrics.ratio, 2) : "--";
+        lines.push("现价/中性内在价值：" + ratioText + " 倍");
+      }
+      box.textContent = lines.join("\n");
+    }
+
+    function applyAiConclusion(result, metrics) {
+      if (!result) return false;
+      const verdict = normalizeVerdict(result.verdict);
+      const conclusion = document.getElementById("conclusionText");
+      const conclusionNote = document.getElementById("conclusionNote");
+      let labelClass = "neutral";
+      if (verdict === "偏便宜") labelClass = "cheap";
+      if (verdict === "偏贵") labelClass = "expensive";
+
+      const priceText = metrics && Number.isFinite(metrics.price) ? fmt(metrics.price, 2) : "--";
+      const baseText = metrics && Number.isFinite(metrics.basePer) ? fmt(metrics.basePer, 2) : "--";
+      const ratioText = metrics && Number.isFinite(metrics.ratio) ? fmt(metrics.ratio, 2) : "--";
+      const summary = result.summary || "";
+      const reasons = Array.isArray(result.reasons) ? result.reasons.slice(0, 3).join("；") : "";
+
+      conclusion.innerHTML =
+        "AI 估值判断：<span class=\"result " + labelClass + "\">" + verdict + "</span>。";
+      conclusionNote.textContent = [summary, reasons,
+        "关键指标：现价 " + priceText + " 元，中性内在价值 " + baseText + " 元，现价/中性内在价值 " + ratioText + " 倍。"
+      ].filter(Boolean).join(" ");
+      return true;
+    }
+
+    function buildAiPrompt(metrics) {
+      const scenario = metrics.scenarios || {};
+      const clamp = (v) => Number.isFinite(v) ? fmt(v, 2) : "--";
+      const percent = (v) => Number.isFinite(v) ? fmt(v * 100, 1) + "%" : "--";
+      return [
+        "你是一位谨慎的估值分析师，请仅基于给定数据判断当前股价相对内在价值是偏贵、偏便宜，还是不适用。",
+        "当中性内在价值 <= 0 或折现率 <= 终值增长率导致估值不可用时，结论必须为“不适用”。",
+        "",
+        "公司信息：",
+        "公司：" + metrics.company.name + "（" + metrics.company.ex + metrics.company.code + "）",
+        "现价：" + clamp(metrics.price) + " 元",
+        "总股本：" + fmt(metrics.shares / 1e8, 2) + " 亿股",
+        "市值：" + clamp(metrics.marketCap) + " 亿元",
+        "",
+        "所有者收益（亿元）：",
+        "保守/中性/乐观 OE：" + clamp(metrics.oeLow) + " / " + clamp(metrics.oeBase) + " / " + clamp(metrics.oeHigh),
+        "净现金：" + clamp(metrics.netCash) + " 亿元（现金 " + clamp(metrics.cash) + " - 短期借款 " + clamp(metrics.std) +
+          " - 长期借款 " + clamp(metrics.ltd) + " - 应付债券 " + clamp(metrics.bonds) + "）",
+        "",
+        "DCF 假设：",
+        "预测期：" + metrics.years + " 年",
+        "保守：增长 " + percent(scenario.bear.g) + "，折现率 " + percent(scenario.bear.r) + "，终值增长 " + percent(scenario.bear.tg),
+        "中性：增长 " + percent(scenario.base.g) + "，折现率 " + percent(scenario.base.r) + "，终值增长 " + percent(scenario.base.tg),
+        "乐观：增长 " + percent(scenario.bull.g) + "，折现率 " + percent(scenario.bull.r) + "，终值增长 " + percent(scenario.bull.tg),
+        "",
+        "每股内在价值（元/股）：",
+        "保守：" + clamp(metrics.bearPer) + "，中性：" + clamp(metrics.basePer) + "，乐观：" + clamp(metrics.bullPer),
+        "现价/中性内在价值：" + (Number.isFinite(metrics.ratio) ? fmt(metrics.ratio, 2) : "--") + " 倍",
+        "",
+        "请输出严格 JSON，字段：verdict（偏贵/偏便宜/不适用）、summary、reasons(数组)、risks(数组)、confidence(0-1)。不要输出其他文字。"
+      ].join("\n");
+    }
+
+    async function runAiJudgement() {
+      update();
+      const key = (document.getElementById("openrouterKey").value || "").trim();
+      if (!key) {
+        setAiStatus("请填写 OpenRouter API Key");
+        return;
+      }
+      const btn = document.getElementById("aiRunBtn");
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = "AI 判断中…";
+      setAiStatus("正在调用 OpenRouter...");
+      const metrics = window.currentMetrics;
+      const model = getAiModelName();
+      const temp = num(document.getElementById("aiTemp").value);
+      try {
+        const referer = (location.origin && location.origin !== "null") ? location.origin : "http://localhost";
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + key,
+            "Content-Type": "application/json",
+            "HTTP-Referer": referer,
+            "X-Title": "DCF Valuation"
+          },
+          body: JSON.stringify({
+            model,
+            temperature: Number.isFinite(temp) ? temp : 0.2,
+            messages: [
+              { role: "system", content: "你是严谨的估值分析师，必须输出可解析的 JSON。" },
+              { role: "user", content: buildAiPrompt(metrics) }
+            ]
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          setAiStatus("调用失败：" + res.status + " " + errText);
+          return;
+        }
+        const data = await res.json();
+        const content = data && data.choices && data.choices[0] && data.choices[0].message
+          ? data.choices[0].message.content
+          : "";
+        const jsonText = extractJsonFromText(content);
+        let result = null;
+        let parseError = "";
+        try {
+          result = jsonText ? JSON.parse(jsonText) : null;
+        } catch (err) {
+          parseError = err.message;
+        }
+        if (!result) {
+          aiLastResult = null;
+          renderAiOutput(null, metrics, content);
+          setAiStatus("AI 返回内容无法解析" + (parseError ? ("：" + parseError) : ""));
+          return;
+        }
+        if (result) {
+          if (!Number.isFinite(metrics.basePer) || metrics.basePer <= 0) {
+            result.verdict = "不适用";
+            result.summary = result.summary || "中性内在价值为非正值或不可用。";
+          }
+          result.verdict = normalizeVerdict(result.verdict);
+        }
+        aiLastResult = result;
+        aiLastSignature = buildAiSignature();
+        aiStale = false;
+        renderAiOutput(result, metrics, content);
+        setAiStatus("已完成：" + new Date().toLocaleString());
+        if (document.getElementById("aiOverride").checked && result) {
+          applyAiConclusion(result, metrics);
+        }
+      } catch (err) {
+        setAiStatus("调用失败：" + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    async function loadAiModels() {
+      const key = (document.getElementById("openrouterKey").value || "").trim();
+      if (!key) {
+        setAiStatus("请填写 OpenRouter API Key");
+        return;
+      }
+      setAiStatus("正在拉取模型列表…");
+      try {
+        const referer = (location.origin && location.origin !== "null") ? location.origin : "http://localhost";
+        const res = await fetch("https://openrouter.ai/api/v1/models", {
+          headers: {
+            "Authorization": "Bearer " + key,
+            "HTTP-Referer": referer,
+            "X-Title": "DCF Valuation"
+          }
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          setAiStatus("模型列表获取失败：" + res.status + " " + errText);
+          return;
+        }
+        const data = await res.json();
+        const list = Array.isArray(data.data) ? data.data : [];
+        const modelIds = list.map((item) => item.id).filter(Boolean).sort();
+        if (modelIds.length) {
+          aiModelList = modelIds.slice();
+          setModelOptions(aiModelList);
+        }
+        setAiStatus("模型列表已更新，共 " + modelIds.length + " 个");
+      } catch (err) {
+        setAiStatus("模型列表获取失败：" + err.message);
+      }
+    }
+
+    function update() {
+      updateCompanyDisplay();
+      const info = getCompanyInfo();
+      const price = num(document.getElementById("price").value);
+      const shares = num(document.getElementById("shares").value);
+      const netProfit = num(document.getElementById("netProfit").value);
+      const ocf = num(document.getElementById("ocf").value);
+      const capex = num(document.getElementById("capex").value);
+
+      const cash = num(document.getElementById("cash").value);
+      const std = num(document.getElementById("std").value);
+      const ltd = num(document.getElementById("ltd").value);
+      const bonds = num(document.getElementById("bonds").value);
+      const years = Math.max(1, Math.round(num(document.getElementById("years").value)));
+      const terminalGrowth = num(document.getElementById("terminalGrowth").value) / 100;
+
+      const oeLow = netProfit;
+      const oeHigh = ocf - capex;
+      const oeBase = (oeLow + oeHigh) / 2;
+      const netCash = cash - std - ltd - bonds;
+
+      const marketCap = shares > 0 ? price * shares / 1e8 : 0;
+
+      const gBear = num(document.getElementById("gBear").value) / 100;
+      const rBear = num(document.getElementById("rBear").value) / 100;
+      const tgBear = num(document.getElementById("tgBear").value) / 100;
+      const gBase = num(document.getElementById("gBase").value) / 100;
+      const rBase = num(document.getElementById("rBase").value) / 100;
+      const tgBase = num(document.getElementById("tgBase").value) / 100;
+      const gBull = num(document.getElementById("gBull").value) / 100;
+      const rBull = num(document.getElementById("rBull").value) / 100;
+      const tgBull = num(document.getElementById("tgBull").value) / 100;
+
+      updatePriceMeta();
+
+      const bearEV = dcfValue(oeLow, gBear, rBear, tgBear, years);
+      const baseEV = dcfValue(oeBase, gBase, rBase, tgBase, years);
+      const bullEV = dcfValue(oeHigh, gBull, rBull, tgBull, years);
+
+      const bearEquity = bearEV + netCash;
+      const baseEquity = baseEV + netCash;
+      const bullEquity = bullEV + netCash;
+
+      const perShare = (equity) => shares > 0 ? equity * 1e8 / shares : 0;
+      const bearPer = perShare(bearEquity);
+      const basePer = perShare(baseEquity);
+      const bullPer = perShare(bullEquity);
+
+      document.getElementById("priceDisplay").textContent = fmt(price, 2) + " 元";
+      document.getElementById("priceValue").textContent = fmt(price, 2);
+      document.getElementById("marketCap").textContent = fmt(marketCap, 2) + " 亿元";
+      document.getElementById("oeRange").textContent = fmt(oeLow, 2) + " ~ " + fmt(oeHigh, 2) + " 亿元";
+      document.getElementById("netCash").textContent = fmt(netCash, 2) + " 亿元";
+
+      document.getElementById("bearValue").textContent = fmt(bearPer, 2);
+      document.getElementById("baseValue").textContent = fmt(basePer, 2);
+      document.getElementById("bullValue").textContent = fmt(bullPer, 2);
+
+      document.getElementById("bearValueText").textContent = fmt(bearPer, 2);
+      document.getElementById("baseValueText").textContent = fmt(basePer, 2);
+      document.getElementById("bullValueText").textContent = fmt(bullPer, 2);
+
+      document.getElementById("bearValueInline").textContent = fmt(bearPer, 2);
+      document.getElementById("baseValueInline").textContent = fmt(basePer, 2);
+      document.getElementById("bullValueInline").textContent = fmt(bullPer, 2);
+
+      const conclusion = document.getElementById("conclusionText");
+      const conclusionNote = document.getElementById("conclusionNote");
+      const ratio = basePer > 0 && price > 0 ? price / basePer : NaN;
+      let requiredOE = NaN;
+      let requiredMultiple = NaN;
+
+      if (!Number.isFinite(basePer) || basePer <= 0) {
+        conclusion.innerHTML =
+          "当前中性 DCF 估值结果 <strong>" + fmt(basePer, 2) +
+          " 元</strong>，属于 <strong>非正值/不可计算</strong>，" +
+          "此时“贵/便宜”判断<strong>不适用</strong>。" +
+          "请检查增长率、折现率与现金流假设是否合理。";
+        conclusionNote.textContent =
+          "常见原因：折现率 ≤ 终值增长率、预测期现金流为负或过低，" +
+          "导致 DCF 现值无法形成可比内在价值。";
+      } else {
+        const label = ratio >= 1 ? "偏贵" : "偏便宜";
+        const labelClass = ratio >= 1 ? "expensive" : "cheap";
+
+        conclusion.innerHTML =
+          "当前现价 <strong>" + fmt(price, 2) + " 元</strong> 对应中性内在价值 <strong>" +
+          fmt(basePer, 2) + " 元</strong>，相当于中性估值的 <strong>" +
+          fmt(ratio, 2) + " 倍</strong>，结论为 “<span class=\"result " + labelClass + "\">" +
+          label + "</span>”。";
+
+        const requiredFactor = pvFactor(gBase, rBase, tgBase, years);
+        requiredOE = requiredFactor ? (marketCap - netCash) / requiredFactor : NaN;
+        requiredMultiple = oeBase ? requiredOE / oeBase : NaN;
+
+        conclusionNote.textContent =
+          "在当前中性假设下，若要让现价合理，所需所有者收益约为 " +
+          fmt(requiredOE, 2) + " 亿元/年（约为当前中性 OE 的 " +
+          fmt(requiredMultiple, 2) + " 倍）。";
+      }
+
+      document.getElementById("pe").textContent = netProfit > 0 ? fmt(marketCap / netProfit, 1) + " 倍" : "--";
+      document.getElementById("profitYield").textContent = marketCap > 0 ? fmtPct(netProfit / marketCap) : "--";
+      document.getElementById("ocfYield").textContent = marketCap > 0 ? fmtPct(ocf / marketCap) : "--";
+
+      document.getElementById("requiredOE").textContent = fmt(requiredOE, 2);
+      document.getElementById("requiredMultiple").textContent = fmt(requiredMultiple, 2);
+
+      const barValue = (v) => (Number.isFinite(v) ? Math.max(0, v) : 0);
+      const maxVal = Math.max(price, barValue(bearPer), barValue(basePer), barValue(bullPer), 0) * 1.2;
+      const scale = maxVal > 0 ? maxVal : 1;
+
+      document.getElementById("barBear").style.width = (barValue(bearPer) / scale * 100) + "%";
+      document.getElementById("barBase").style.width = (barValue(basePer) / scale * 100) + "%";
+      document.getElementById("barBull").style.width = (barValue(bullPer) / scale * 100) + "%";
+      document.getElementById("barPrice").style.width = (barValue(price) / scale * 100) + "%";
+
+      document.getElementById("tgLabel").textContent = fmt((terminalGrowth) * 100, 1) + "%";
+
+      window.currentMetrics = {
+        company: info,
+        price,
+        shares,
+        marketCap,
+        netProfit,
+        ocf,
+        capex,
+        cash,
+        std,
+        ltd,
+        bonds,
+        netCash,
+        oeLow,
+        oeBase,
+        oeHigh,
+        years,
+        bearPer,
+        basePer,
+        bullPer,
+        ratio,
+        requiredOE,
+        requiredMultiple,
+        scenarios: {
+          bear: { g: gBear, r: rBear, tg: tgBear },
+          base: { g: gBase, r: rBase, tg: tgBase },
+          bull: { g: gBull, r: rBull, tg: tgBull }
+        }
+      };
+
+      const growthList = [0, 0.03, 0.05, 0.08];
+      const rateList = [0.08, 0.09, 0.10, 0.11, 0.12];
+
+      const matrixHead = document.getElementById("matrixHead");
+      const matrixBody = document.getElementById("matrixBody");
+
+      let headHtml = "<tr><th>折现率\\增长</th>";
+      growthList.forEach((g) => {
+        headHtml += "<th>" + fmt(g * 100, 0) + "%</th>";
+      });
+      headHtml += "</tr>";
+      matrixHead.innerHTML = headHtml;
+
+      let bodyHtml = "";
+      rateList.forEach((r) => {
+        bodyHtml += "<tr><th>" + fmt(r * 100, 0) + "%</th>";
+        growthList.forEach((g) => {
+          const factor = pvFactor(g, r, terminalGrowth, years);
+          const req = factor ? (marketCap - netCash) / factor : NaN;
+          const isBase = Math.abs(r - rBase) < 1e-6 && Math.abs(g - gBase) < 1e-6;
+          bodyHtml += "<td" + (isBase ? " class=\"highlight\"" : "") + ">" +
+            (Number.isFinite(req) ? fmt(req, 2) : "--") + "</td>";
+        });
+        bodyHtml += "</tr>";
+      });
+      matrixBody.innerHTML = bodyHtml;
+
+      buildCashflowTable(oeLow, oeBase, oeHigh, gBear, rBear, gBase, rBase, gBull, rBull, years);
+
+      if (aiLastResult) {
+        const currentSignature = buildAiSignature();
+        if (aiLastSignature && currentSignature !== aiLastSignature) {
+          aiStale = true;
+          aiLastResult = null;
+          aiLastSignature = "";
+          document.getElementById("aiOutput").textContent = "参数已变更，AI 结论已失效，请重新运行。";
+          setAiStatus("参数已变更，AI 结论已失效，请重新运行。");
+        } else {
+          aiStale = false;
+        }
+        if (aiLastResult && document.getElementById("aiOverride").checked && !aiStale) {
+          applyAiConclusion(aiLastResult, window.currentMetrics);
+        }
+      }
+    }
+
+    document.querySelectorAll("input").forEach((input) => {
+      input.addEventListener("input", update);
+    });
+
+    document.getElementById("price").addEventListener("input", () => {
+      lastPriceSource = "手动输入";
+      lastPriceTime = "";
+    });
+
+    document.getElementById("shares").addEventListener("input", (e) => {
+      e.target.dataset.source = "manual";
+    });
+
+    document.getElementById("companyName").addEventListener("input", () => {
+      const nameValue = (document.getElementById("companyName").value || "").trim();
+      if (nameValue && nameValue !== lastCompanyName) {
+        const codeInput = document.getElementById("companyCode");
+        const sharesInput = document.getElementById("shares");
+        codeInput.value = "";
+        lastCompanyCode = "";
+        sharesInput.value = "";
+        sharesInput.dataset.source = "";
+        document.getElementById("priceFetchStatus").textContent = "名称更新，等待匹配代码";
+      }
+      updateCompanyDisplay();
+      scheduleNameLookup();
+    });
+
+    document.getElementById("companyName").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        fetchFinanceData();
+      }
+    });
+
+    document.getElementById("companyCode").addEventListener("input", () => {
+      lastPriceSource = "手动输入";
+      lastPriceTime = "";
+      const code = normalizeCode(document.getElementById("companyCode").value);
+      const detected = detectExchangeFromCode(code);
+      if (detected) {
+        document.getElementById("companyEx").value = detected;
+      }
+      if (code && code !== lastCompanyCode) {
+        const sharesInput = document.getElementById("shares");
+        sharesInput.value = "";
+        sharesInput.dataset.source = "";
+        lastCompanyCode = code;
+      }
+      updateCompanyDisplay();
+      if (document.getElementById("autoRefresh").checked && code.length === 6) {
+        refreshLatestPrice();
+      } else {
+        document.getElementById("priceFetchStatus").textContent = "代码更新，点击刷新最新价";
+      }
+      if (document.getElementById("autoFillFinance").checked && code.length === 6) {
+        fetchFinanceData();
+      }
+    });
+
+    document.getElementById("companyEx").addEventListener("change", () => {
+      lastPriceSource = "手动输入";
+      lastPriceTime = "";
+      if (document.getElementById("autoRefresh").checked) {
+        refreshLatestPrice();
+      } else {
+        updateCompanyDisplay();
+      }
+      if (document.getElementById("autoFillFinance").checked) {
+        fetchFinanceData();
+      }
+    });
+
+    document.getElementById("refreshPriceBtn").addEventListener("click", () => {
+      refreshLatestPrice();
+    });
+
+    document.getElementById("autoRefresh").addEventListener("change", scheduleAutoRefresh);
+
+    document.getElementById("fetchFinanceBtn").addEventListener("click", () => {
+      fetchFinanceData();
+    });
+
+    document.getElementById("autoFillFinance").addEventListener("change", (e) => {
+      if (e.target.checked) {
+        fetchFinanceData();
+      } else {
+        document.getElementById("financeStatus").textContent = "自动填充已关闭";
+      }
+    });
+
+    document.getElementById("financeFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const payload = JSON.parse(reader.result);
+          applyFinancialData(payload);
+        } catch (err) {
+          document.getElementById("financeStatus").textContent = "JSON 解析失败";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("aiRunBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      runAiJudgement();
+    });
+
+    document.getElementById("aiLoadModelsBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      loadAiModels();
+    });
+
+    document.getElementById("aiOverride").addEventListener("change", () => {
+      update();
+    });
+
+    document.getElementById("openrouterKey").addEventListener("input", (e) => {
+      const value = (e.target.value || "").trim();
+      if (value) {
+        localStorage.setItem("openrouterKey", value);
+      } else {
+        localStorage.removeItem("openrouterKey");
+      }
+    });
+
+    resetScenarioDefaults();
+    update();
+    scheduleAutoRefresh();
+    refreshLatestPrice();
+
+    const savedKey = localStorage.getItem("openrouterKey");
+    if (savedKey) {
+      document.getElementById("openrouterKey").value = savedKey;
+      setAiStatus("已加载本地保存的 OpenRouter Key");
+    }
+    aiModelList = Array.from(document.getElementById("aiModelList").options).map((opt) => opt.value);
+    lastCompanyCode = normalizeCode(document.getElementById("companyCode").value);
+    lastCompanyName = (document.getElementById("companyName").value || "").trim();
+  </script>
+</body>
+</html>

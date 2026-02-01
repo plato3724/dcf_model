@@ -1,0 +1,18 @@
+{
+  "companyName": "涪陵榨菜",
+  "code": "002507",
+  "exchange": "sz",
+  "asOf": "20241231",
+  "source": "AkShare (Sina/EM)",
+  "unit": "CNY",
+  "fields": {
+    "shares": null,
+    "netProfit": 7.9934665213,
+    "ocf": 8.1694457791,
+    "capex": 2.6133488102,
+    "cash": 32.716121768,
+    "std": null,
+    "ltd": null,
+    "bonds": null
+  }
+}

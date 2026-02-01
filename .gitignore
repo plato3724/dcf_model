@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+serve.out.txt
+serve.err.txt
+data/*.json
+!data/002507.json
